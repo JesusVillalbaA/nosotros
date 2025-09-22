@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestros Momentos ❤️</title>
+
+<!-- Fuente e íconos -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    background-color: #141414;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  header {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 20px 40px;
+    background-color: rgba(0,0,0,0.8);
+    position: fixed; width: 100%; top:0; z-index:1000;
+  }
+  header .logo {
+    font-size: 1.8rem;
+    color: #e50914;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+    display: flex; align-items: center; gap: 10px;
+  }
+  @keyframes pulse {
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+  }
+  header nav ul {
+    display: flex; list-style: none; gap: 20px;
+  }
+  header nav a {
+    text-decoration: none; color: #fff;
+    transition: color .3s; display: flex; align-items: center; gap:5px;
+  }
+  header nav a:hover {
+    color: #e50914;
+  }
+
+ 
+  .categories {
+  padding: 120px 20px 60px 20px;
+  background: linear-gradient(to bottom, #141414, #1c1c1c);
+}
+
+.categories h3 {
+  margin-bottom: 40px;
+  font-size: 2rem;
+  text-align: center;
+  color: #ff3366;
+  text-shadow: 0 0 10px #ff6699;
+  animation: glowTitle 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowTitle {
+  0% { text-shadow: 0 0 5px #ff3366, 0 0 10px #ff6699; }
+  100% { text-shadow: 0 0 20px #ff3366, 0 0 40px #ff6699; }
+}
+
+.categories .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.card {
+  width: 220px;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  background: #1a1a1a;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, #ff3366, #ff6699, #ffd166, #ff3366);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.card:hover::before {
+  opacity: 0.3;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 3px solid #ff3366;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.card p {
+  padding: 12px 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  z-index: 1;
+  position: relative;
+  transition: color 0.4s ease;
+}
+
+.card:hover {
+  transform: scale(1.08) rotate(-1deg);
+  box-shadow: 0 0 25px #ff3366, 0 0 40px #ff6699;
+}
+
+.card:hover p {
+  color: #ff3366;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .card { width: 90%; max-width: 300px; }
+  .categories h3 { font-size: 1.6rem; margin-bottom: 30px; }
+}
+
+  
+  .intro {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; display: flex; justify-content: center; align-items: center;
+    z-index: 9999; transition: opacity 2s ease;
+    flex-direction: column;
+  }
+  .netflix-intro {
+    font-size: 5rem; color: #e50914;
+    letter-spacing: 15px; opacity: 0;
+    animation: fadeIn 3s forwards, glow 3s infinite alternate;
+  }
+  @keyframes fadeIn {
+    to {opacity: 1;}
+  }
+  @keyframes glow {
+    0%{text-shadow:0 0 10px #e50914;}
+    100%{text-shadow:0 0 30px #ff4b4b;}
+  }
+
+  /* Corazones flotantes */
+  .heart {
+    position: absolute;
+    color: #e50914;
+    font-size: 24px;
+    animation: rise 6s linear infinite;
+  }
+  @keyframes rise {
+    0%{transform:translateY(100vh) scale(0.5);opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.5);opacity:0;}
+  }
+
+  /* Responsive */
+  @media(max-width:768px){
+    .hero h2 {font-size: 1.8rem;}
+    .card {width: 250px;}
+    header nav ul {flex-wrap: wrap; gap: 10px;}
+  }
+</style>
+</head>
+<body>
+  <!-- Intro estilo Netflix -->
+  <div class="intro">
+    <h1 class="netflix-intro">Y & J</h1>
+  </div>
+
+  <!-- Música de fondo -->
+  <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/03/09/audio_b9e8c7f089.mp3?filename=romantic-piano-11157.mp3" loop></audio>
+
+  <!-- Contenido principal -->
+  <header>
+    <div class="logo">❤️ Y & J ❤️</div>
+    <nav>
+      <ul>
+        <li><a href="#categorias"><i class="fa-solid fa-heart"></i> Categorías</a></li>
+        <li><a href="#nosotros"><i class="fa-solid fa-user"></i> Nosotros</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <h2>Nuestros Momentos Más Especiales 💕✨</h2>
+  <p>Un rincón para recordar todo lo que hemos vivido juntos ❤️</p>
+  <button class="hero-btn" onclick="document.getElementById('categorias').scrollIntoView({behavior:'smooth'})">Ver Recuerdos 💖</button>
+  <canvas id="heroCanvas"></canvas>
+</section>
+
+<style>
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 150px 20px 100px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,.9)),
+              url('https://source.unsplash.com/1600x800/?love,couple') center/cover no-repeat;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-overlay {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  z-index:1;
+}
+
+.hero h2 {
+  position: relative;
+  font-size: 3rem;
+  margin-bottom: 20px;
+  z-index:2;
+  animation: glowText 3s ease-in-out infinite alternate;
+}
+
+.hero p {
+  position: relative;
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  z-index:2;
+  animation: fadeInText 3s ease forwards;
+}
+
+.hero-btn {
+  position: relative;
+  z-index:2;
+  background: #e50914;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.4s;
+  box-shadow: 0 0 10px #ff3366;
+}
+
+.hero-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff6699;
+}
+
+@keyframes glowText {
+  0% {text-shadow: 0 0 10px #fff, 0 0 20px #ff3366;}
+  100% {text-shadow: 0 0 30px #fff, 0 0 50px #ff3366;}
+}
+
+@keyframes fadeInText {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* Canvas confeti */
+#heroCanvas {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+</style>
+
+<script>
+// Confeti animado en hero
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for(let i=0;i<100;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*4+1,
+    dx: (Math.random()-0.5)*2,
+    dy: Math.random()*2+1,
+    color: ['#ff3366','#ff6699','#ffd166','#fff'][Math.floor(Math.random()*4)]
+  });
+}
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    p.x += p.dx;
+    p.y += p.dy;
+    if(p.y > canvas.height){ p.y = -10; p.x = Math.random()*canvas.width; }
+    if(p.x > canvas.width) p.x = 0;
+    if(p.x < 0) p.x = canvas.width;
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Ajustar canvas al redimensionar
+window.addEventListener('resize',()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+<!-- Categorías de recuerdos -->
+<section id="categorias" class="categories">
+  <h3>💘 Categorías de Recuerdos 💘</h3>
+  <div class="cards">
+    <div class="card" data-modal="vacacionesModal">
+      <img src="imagenes/juegos.jpg"><p>Juegos 🌴💖</p>
+    </div>
+    <div class="card" data-modal="aventurasModal">
+      <img src="imagenes/7.jpg"><p>Aventuras 🏔️💘</p>
+    </div>
+    <div class="card" data-modal="citasModal">
+      <img src="imagenes/8.jpg"><p>Citas 🍷🍽️💕</p>
+    </div>
+    <div class="card" data-modal="comidasModal">
+      <img src="imagenes/comidas.jpg"><p>Comidas 🍔🍣🍕</p>
+    </div>
+    <div class="card" data-modal="paseosModal">
+      <img src="imagenes/10.jpg"><p>Paseos 🚶‍♂️🚶‍♀️💞</p>
+    </div>
+  </div>
+</section>
+
+<!-- Modales -->
+<div id="vacacionesModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Juegos 🌴💖</h3>
+    <div class="carousel">
+      <button class="prev">&#10094;</button>
+      <div class="carousel-images">
+        <img src="imagenes/minecraft.jpg" class="active">
+        <img src="imagenes/honor.jpg">
+        <img src="imagenes/ludo.png">
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<div id="aventurasModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Aventuras 🏔️💘</h3>
+    <div class="carousel">
+      <button class="prev">&#10094;</button>
+      <div class="carousel-images">
+        <img src="imagenes/22.jpg" class="active">
+        <img src="imagenes/5.jpg">
+        <img src="imagenes/19.jpg">
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<div id="citasModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Citas 🍷🍽️💕</h3>
+    <div class="carousel">
+      <button class="prev">&#10094;</button>
+      <div class="carousel-images">
+        <img src="imagenes/26.jpg" class="active">
+        <img src="imagenes/12.jpg">
+        <img src="imagenes/37.jpg">
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<div id="comidasModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Comidas 🍔🍣🍕</h3>
+    <div class="carousel">
+      <button class="prev">&#10094;</button>
+      <div class="carousel-images">
+        <img src="imagenes/comida.jpg" class="active">
+        <img src="imagenes/38.jpg">
+        <img src="imagenes/32.jpg">
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<div id="paseosModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Paseos 🚶‍♂️🚶‍♀️💞</h3>
+    <div class="carousel">
+      <button class="prev">&#10094;</button>
+      <div class="carousel-images">
+        <img src="imagenes/29.jpg" class="active">
+        <img src="imagenes/20.jpg">
+        <img src="imagenes/28.jpg">
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Cards */
+.cards .card {
+  cursor: pointer;
+  transition: transform 0.4s, box-shadow 0.4s;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+.cards .card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.cards .card:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 20px #ff3366;
+}
+.cards .card:hover img {
+  transform: scale(1.1);
+}
+
+/* Modales */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left:0; top:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  animation: fadeInModal 0.4s ease forwards;
+}
+
+.modal-content {
+  background: #141414;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+  position: relative;
+  animation: zoomIn 0.3s ease forwards;
+}
+
+.modal-content h3 {
+  color: #ff3366;
+  margin-bottom: 15px;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+}
+.carousel-images img {
+  display: none;
+  width: 100%;
+  border-radius: 15px;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.carousel-images img.active {
+  display: block;
+  transform: scale(1);
+  opacity: 1;
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  padding: 5px 15px;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+.prev:hover, .next:hover {background: #ff3366;}
+
+/* Close */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.close:hover {color:#ff3366;}
+
+/* Animaciones */
+@keyframes fadeInModal {from{opacity:0;} to{opacity:1;}}
+@keyframes zoomIn {from{transform: scale(0.7);} to{transform: scale(1);}}
+
+/* Responsive */
+@media(max-width:768px){
+  .carousel-images img {width: 90%;}
+  .prev, .next {font-size:1.5rem; padding:3px 10px;}
+}
+</style>
+
+<script>
+// Abrir/ cerrar modales
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    const modalId = card.getAttribute('data-modal');
+    document.getElementById(modalId).style.display = 'block';
+  });
+});
+document.querySelectorAll('.close').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    btn.closest('.modal').style.display='none';
+  });
+});
+window.addEventListener('click', e=>{
+  document.querySelectorAll('.modal').forEach(modal=>{
+    if(e.target==modal) modal.style.display='none';
+  });
+});
+
+// Carousel
+document.querySelectorAll('.carousel').forEach(carousel=>{
+  let index = 0;
+  const images = carousel.querySelectorAll('img');
+  const prev = carousel.querySelector('.prev');
+  const next = carousel.querySelector('.next');
+
+  prev.addEventListener('click', ()=>{
+    images[index].classList.remove('active');
+    index = (index-1+images.length)%images.length;
+    images[index].classList.add('active');
+  });
+
+  next.addEventListener('click', ()=>{
+    images[index].classList.remove('active');
+    index = (index+1)%images.length;
+    images[index].classList.add('active');
+  });
+});
+</script>
+
+
+  <!-- Sección Nosotros -->
+  <section id="nosotros" class="categories">
+    <h3>👫 Sobre Nosotros 🥰</h3>
+    <p style="text-align:center; margin-bottom:20px;">Momentos inolvidables que hemos compartido juntos ❤️</p>
+   <div class="cards">
+    <div class="card"><img src="imagenes/1.jpg"><p>Recuerdo 1 💖</p></div>
+    <div class="card"><img src="imagenes/2.jpg"><p>Recuerdo 2 💖</p></div>
+    <div class="card"><img src="imagenes/3.jpg"><p>Recuerdo 3 💖</p></div>
+    <div class="card"><img src="imagenes/4.jpg"><p>Recuerdo 4 💖</p></div>
+    <div class="card"><img src="imagenes/5.jpg"><p>Recuerdo 5 💖</p></div>
+    <div class="card"><img src="imagenes/6.jpg"><p>Recuerdo 6 💖</p></div>
+    <div class="card"><img src="imagenes/7.jpg"><p>Recuerdo 7 💖</p></div>
+    <div class="card"><img src="imagenes/8.jpg"><p>Recuerdo 8 💖</p></div>
+    <div class="card"><img src="imagenes/9.jpg"><p>Recuerdo 9 💖</p></div>
+    <div class="card"><img src="imagenes/10.jpg"><p>Recuerdo 10 💖</p></div>
+    <div class="card"><img src="imagenes/11.jpg"><p>Recuerdo 11 💖</p></div>
+    <div class="card"><img src="imagenes/12.jpg"><p>Recuerdo 12 💖</p></div>
+    <div class="card"><img src="imagenes/13.jpg"><p>Recuerdo 13 💖</p></div>
+    <div class="card"><img src="imagenes/14.jpg"><p>Recuerdo 14 💖</p></div>
+    <div class="card"><img src="imagenes/15.jpg"><p>Recuerdo 15 💖</p></div>
+    <div class="card"><img src="imagenes/16.jpg"><p>Recuerdo 16 💖</p></div>
+    <div class="card"><img src="imagenes/17.jpg"><p>Recuerdo 17 💖</p></div>
+    <div class="card"><img src="imagenes/18.jpg"><p>Recuerdo 18 💖</p></div>
+    <div class="card"><img src="imagenes/19.jpg"><p>Recuerdo 19 💖</p></div>
+    <div class="card"><img src="imagenes/20.jpg"><p>Recuerdo 20 💖</p></div>
+    <div class="card"><img src="imagenes/21.jpg"><p>Recuerdo 21 💖</p></div>
+    <div class="card"><img src="imagenes/22.jpg"><p>Recuerdo 22 💖</p></div>
+    <div class="card"><img src="imagenes/23.jpg"><p>Recuerdo 23 💖</p></div>
+    <div class="card"><img src="imagenes/24.jpg"><p>Recuerdo 24 💖</p></div>
+    <div class="card"><img src="imagenes/25.jpg"><p>Recuerdo 25 💖</p></div>
+    <div class="card"><img src="imagenes/26.jpg"><p>Recuerdo 26 💖</p></div>
+    <div class="card"><img src="imagenes/27.jpg"><p>Recuerdo 27 💖</p></div>
+    <div class="card"><img src="imagenes/28.jpg"><p>Recuerdo 28 💖</p></div>
+    <div class="card"><img src="imagenes/29.jpg"><p>Recuerdo 29 💖</p></div>
+    <div class="card"><img src="imagenes/30.jpg"><p>Recuerdo 30 💖</p></div>
+    <div class="card"><img src="imagenes/31.jpg"><p>Recuerdo 31 💖</p></div>
+    <div class="card"><img src="imagenes/32.jpg"><p>Recuerdo 32 💖</p></div>
+    <div class="card"><img src="imagenes/33.jpg"><p>Recuerdo 33 💖</p></div>
+    <div class="card"><img src="imagenes/34.jpg"><p>Recuerdo 34 💖</p></div>
+    <div class="card"><img src="imagenes/35.jpg"><p>Recuerdo 35 💖</p></div>
+    <div class="card"><img src="imagenes/36.jpg"><p>Recuerdo 36 💖</p></div>
+    <div class="card"><img src="imagenes/37.jpg"><p>Recuerdo 37 💖</p></div>
+    <div class="card"><img src="imagenes/38.jpg"><p>Recuerdo 38 💖</p></div>
+  
+  </div>
+</section>
+
+  </section>
+
+<footer>
+  <div class="footer-container">
+    <p>Con amor para ti ❤️💫</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+footer {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #ff3366, #e50914, #ff6699);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  text-align: center;
+  color: #fff;
+  font-size: 1.2rem;
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+}
+
+.footer-container p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff3366;
+  animation: glowText 2s ease-in-out infinite alternate;
+  margin-bottom: 20px;
+}
+
+.socials a {
+  margin: 0 10px;
+  color: #fff;
+  font-size: 1.5rem;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.socials a:hover {
+  transform: scale(1.3) rotate(-10deg);
+  color: #ffeb3b;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes glowText {
+  0% {text-shadow: 0 0 5px #fff, 0 0 10px #ff3366;}
+  100% {text-shadow: 0 0 20px #fff, 0 0 40px #ff6699;}
+}
+
+/* Corazones flotando en el footer */
+footer .heart-footer {
+  position: absolute;
+  color: #fff;
+  font-size: 20px;
+  animation: riseFooter 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes riseFooter {
+  0% {transform: translateY(100%) scale(0.5); opacity: 1;}
+  100% {transform: translateY(-50%) scale(1.2); opacity: 0;}
+}
+</style>
+
+<script>
+// Generar corazones flotando en el footer
+function createFooterHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart-footer');
+  heart.innerHTML = '💖';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+  document.querySelector('footer').appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createFooterHeart, 500);
+</script>
+
+  <script>
+    // Intro tipo Netflix con desvanecimiento
+    window.addEventListener('load', () => {
+      const intro = document.querySelector('.intro');
+      const audio = document.getElementById('bg-music');
+      setTimeout(() => {
+        intro.style.opacity = '0';
+        setTimeout(() => {
+          intro.style.display = 'none';
+          audio.play().catch(()=>{console.log("Click en pantalla para música")});
+        }, 2000);
+      }, 3000);
+    });
+// Lista de "Te amo" en varios idiomas
+const mensajes = [
+  "Te amo ❤️", "I love you ❤️", "Je t'aime ❤️", "Ich liebe dich ❤️",
+  "Ti amo ❤️", "Eu te amo ❤️", "Я тебя люблю ❤️", "Te quiero ❤️",
+  "S'agapo ❤️", "Ik hou van jou ❤️", "Jeg elsker dig ❤️", "Jeg elsker dig ❤️",
+  "愛してる ❤️", "사랑해 ❤️", "मैं तुमसे प्यार करता हूँ ❤️", "Mahal kita ❤️",
+  "אני אוהב אותך ❤️", "Aš tave myliu ❤️", "Te iubesc ❤️", "Wo ai ni ❤️"
+];
+
+// Función para crear corazones flotantes
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  
+  // Elegir mensaje aleatorio
+  heart.innerHTML = mensajes[Math.floor(Math.random() * mensajes.length)];
+  
+  // Posición y tamaño aleatorio
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+  
+  // Duración de animación aleatoria
+  heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+  
+  // Añadir al body
+  document.body.appendChild(heart);
+  
+  // Remover después de la animación
+  setTimeout(() => heart.remove(), 7000);
+}
+
+// Generar muchos corazones cada poco tiempo
+setInterval(() => {
+  for (let i = 0; i < 3; i++) createHeart(); // 3 corazones a la vez
+}, 300);
+
+// Estilo CSS para los corazones
+const style = document.createElement('style');
+style.innerHTML = `
+.heart {
+  position: absolute;
+  color: #ff3366;
+  text-shadow: 0 0 10px #ff6699, 0 0 20px #ff3366;
+  pointer-events: none;
+  animation: rise 7s linear forwards;
+}
+@keyframes rise {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+`;
+document.head.appendChild(style);
+
+// Mensaje romántico en consola
+console.log("Hola amor ❤️, gracias por visitar esta página. ¡Te amo en todos los idiomas!");
+
+  </script>
+</body>
+</html>
